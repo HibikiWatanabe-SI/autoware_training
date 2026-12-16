@@ -76,7 +76,7 @@ artifacts:
         from: autoware-build
         workdir: /opt/autoware
         user: autoware
-
+simulations:
       - name: localization
         type: localization
         simulator:
@@ -85,6 +85,23 @@ artifacts:
           artifact: main
         runtime:
           type: standard1/amd64/large
+  - name: lexus_planning_sim
+    type: planning_sim_v2
+    simulator:
+      deployment:
+        type: container
+        artifact: main
+      runtime:
+        type: standard1/amd64/medium
+      parameters:
+        launch_autoware: "true"
+        autoware_launch_package: autoware_launch
+        autoware_launch_file: planning_simulator.launch.xml
+        architecture_type: awf/universe/20250130
+        vehicle_model: sample_vehicle
+        sensor_model: sample_sensor_kit
+        initialize_duration: "90"
+        launch_visualization: "false"
       parameters:
         launch_autoware: "true"
         autoware_launch_package: autoware_launch
